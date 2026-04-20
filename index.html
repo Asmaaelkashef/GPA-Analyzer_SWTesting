@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student GPA Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Error Modal ── -->
+  <div id="errorOverlay" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-icon">⚠</div>
+      <p id="errorModalMsg" class="modal-msg"></p>
+      <button class="modal-close-btn" onclick="closeErrorModal()">OK</button>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- ── Header ── -->
+    <header>
+      <p class="eyebrow">Academic Performance Tracker</p>
+      <h1>Student GPA Analyzer</h1>
+      <p>Manage courses, track grades, and analyze your academic standing</p>
+    </header>
+
+    <!-- ── Course Management ── -->
+    <section class="card">
+      <p class="section-title">Course Management</p>
+
+      <div class="input-row">
+        <div class="input-group">
+          <label for="courseName">Course Name</label>
+          <input type="text" id="courseName" placeholder="e.g. Mathematics" />
+        </div>
+        <div class="input-group">
+          <label for="grade">Grade (0–100)</label>
+          <input type="text" id="grade" placeholder="e.g. 88" />
+        </div>
+        <div class="input-group">
+          <label for="credit">Credit Hours</label>
+          <input type="number" id="credit" placeholder="e.g. 3" min="1" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary"   onclick="handleAddCourse()">＋ Add Course</button>
+        <button class="btn-secondary" onclick="handleAddGrade()">✓ Add Grade</button>
+        <button class="btn-secondary" onclick="handleUpdateGrade()">↻ Update Grade</button>
+        <button class="btn-secondary" onclick="handleCalculate()">◎ Calculate GPA</button>
+      </div>
+    </section>
+
+    <!-- ── Remove Course ── -->
+    <section class="card">
+      <p class="section-title">Remove Course</p>
+      <div class="input-row single">
+        <div class="input-group">
+          <label for="removeName">Course Name to Remove</label>
+          <input type="text" id="removeName" placeholder="e.g. Mathematics" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-danger-solid" onclick="handleRemoveByInput()">✕ Remove Course</button>
+      </div>
+    </section>
+
+    <!-- ── Course List ── -->
+    <section class="card">
+      <p class="section-title">Enrolled Courses</p>
+      <div id="courseList"></div>
+    </section>
+
+    <!-- ── Statistics ── -->
+    <section class="card">
+      <p class="section-title">Academic Statistics</p>
+      <div id="statsPanel"><p class="empty-msg">Add grades to see statistics.</p></div>
+    </section>
+
+    <footer>Student GPA Analyzer &nbsp;·&nbsp; By : Asmaa Elkashef </footer>
+  </div>
+
+  <script src="gpaFunctions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
